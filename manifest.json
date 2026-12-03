@@ -1,0 +1,67 @@
+{
+  "updated": "2026-12-02T21:44:59",
+  "updater": {
+    "version": "1.0",
+    "file": "updater/AddonUpdater.ps1"
+  },
+  "addons": [
+    {
+      "id": "Codex",
+      "name": "Codex",
+      "version": "4.1",
+      "date": "2026-12-02",
+      "clients": [
+        "forever"
+      ],
+      "folders": [
+        "Codex"
+      ],
+      "remove": [
+        "HordeCodex"
+      ],
+      "zip": "addons/Codex/Codex-4.1.zip",
+      "notes": [
+        "Renamed from Horde Codex to Codex. The old HordeCodex folder is removed automatically.",
+        "Same three characters: Aeldaeama, Orianthi and Aurumara.",
+        "Settings start fresh; each character fills its data back in the first time you log into it."
+      ]
+    },
+    {
+      "id": "StatRank",
+      "name": "Stat Rank",
+      "version": "2.5",
+      "date": "2026-12-02",
+      "clients": [
+        "forever",
+        "retail"
+      ],
+      "folders": [
+        "StatRank"
+      ],
+      "remove": [],
+      "zip": "addons/StatRank/StatRank-2.5.zip",
+      "notes": [
+        "Tags each stat on gear tooltips #1 to #6 by your spec's priority.",
+        "Alt upgrade alert: shows what the alt is wearing beside the new piece."
+      ]
+    },
+    {
+      "id": "ComboCompare",
+      "name": "Combo Compare",
+      "version": "3.11.1",
+      "date": "2026-12-02",
+      "clients": [
+        "forever",
+        "retail"
+      ],
+      "folders": [
+        "ComboCompare"
+      ],
+      "remove": [],
+      "zip": "addons/ComboCompare/ComboCompare-3.11.1.zip",
+      "notes": [
+        "Sell mode shows the better way to sell combinable items (pieces or combined)."
+      ]
+    }
+  ]
+}
