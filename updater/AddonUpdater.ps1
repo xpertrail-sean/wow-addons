@@ -3,13 +3,23 @@
 # newer versions into the WoW Forever and Retail AddOns folders.
 # Works with the Windows PowerShell 5.1 that comes with Windows 10 and 11.
 
-$UpdaterVersion = '1.0'
+$UpdaterVersion = '1.1'
 $RepoBase = 'https://raw.githubusercontent.com/xpertrail-sean/wow-addons/main'
 
 $ErrorActionPreference = 'Stop'
 [Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12
 Add-Type -AssemblyName System.Windows.Forms
 Add-Type -AssemblyName System.Drawing
+
+# Hide the PowerShell console window that sits behind the updater (v1.1).
+try {
+    Add-Type -Namespace AU -Name Win -MemberDefinition @'
+[DllImport("kernel32.dll")] public static extern System.IntPtr GetConsoleWindow();
+[DllImport("user32.dll")] public static extern bool ShowWindow(System.IntPtr hWnd, int nCmdShow);
+'@
+    $h = [AU.Win]::GetConsoleWindow()
+    if ($h -ne [IntPtr]::Zero) { [void][AU.Win]::ShowWindow($h, 0) }
+} catch { }
 [System.Windows.Forms.Application]::EnableVisualStyles()
 
 $ConfigDir  = Join-Path $env:APPDATA 'AddonUpdater'
@@ -130,15 +140,56 @@ function Install-Addon($addon, $addonsDir) {
     }
 }
 
-# ---------- Desktop shortcut ----------
-function New-DesktopShortcut {
-    $launcher = Join-Path $PSScriptRoot 'Addon Updater.cmd'
-    if (-not (Test-Path $launcher)) { return }
-    $ws = New-Object -ComObject WScript.Shell
-    $lnk = $ws.CreateShortcut((Join-Path ([Environment]::GetFolderPath('Desktop')) 'Addon Updater.lnk'))
-    $lnk.TargetPath = $launcher
+# ---------- Launchers (start with no console window) ----------
+# conhost.exe --headless runs PowerShell with no visible console at all, and skips Windows Terminal.
+$Conhost = Join-Path $env:SystemRoot 'System32\conhost.exe'
+$PsArgs  = "powershell.exe -NoProfile -ExecutionPolicy Bypass -WindowStyle Hidden -File `"$PSCommandPath`""
+
+function Start-Self {
+    if (Test-Path $Conhost) {
+        Start-Process -FilePath $Conhost -ArgumentList "--headless $PsArgs" -WorkingDirectory $PSScriptRoot -WindowStyle Hidden
+    } else {
+        Start-Process -FilePath 'powershell.exe' -ArgumentList "-NoProfile -ExecutionPolicy Bypass -WindowStyle Hidden -File `"$PSCommandPath`"" -WorkingDirectory $PSScriptRoot -WindowStyle Hidden
+    }
+}
+
+function Set-ShortcutTarget($lnk) {
+    if (Test-Path $Conhost) {
+        $lnk.TargetPath = $Conhost
+        $lnk.Arguments = "--headless $PsArgs"
+    } else {
+        $lnk.TargetPath = 'powershell.exe'
+        $lnk.Arguments = "-NoProfile -ExecutionPolicy Bypass -WindowStyle Hidden -File `"$PSCommandPath`""
+    }
     $lnk.WorkingDirectory = $PSScriptRoot
     $lnk.WindowStyle = 7
+}
+
+function Repair-Launchers {
+    # Rewrite the .cmd and an existing desktop shortcut so neither opens a console window.
+    if (Test-Path $Conhost) {
+        $cmd = Join-Path $PSScriptRoot 'Addon Updater.cmd'
+        $want = "@echo off`r`nrem Opens the Addon Updater window. Keep this file next to AddonUpdater.ps1.`r`nstart `"`" conhost.exe --headless powershell.exe -NoProfile -ExecutionPolicy Bypass -WindowStyle Hidden -File `"%~dp0AddonUpdater.ps1`"`r`n"
+        $have = ''
+        if (Test-Path $cmd) { $have = [IO.File]::ReadAllText($cmd) }
+        if ($have -ne $want) { [IO.File]::WriteAllText($cmd, $want, [Text.Encoding]::ASCII) }
+    }
+    $path = Join-Path ([Environment]::GetFolderPath('Desktop')) 'Addon Updater.lnk'
+    if (Test-Path $path) {
+        $ws = New-Object -ComObject WScript.Shell
+        $lnk = $ws.CreateShortcut($path)
+        if ($lnk.TargetPath -notlike '*conhost.exe' -or $lnk.Arguments -notlike "*$PSCommandPath*") {
+            Set-ShortcutTarget $lnk
+            $lnk.Save()
+        }
+    }
+}
+
+# ---------- Desktop shortcut ----------
+function New-DesktopShortcut {
+    $ws = New-Object -ComObject WScript.Shell
+    $lnk = $ws.CreateShortcut((Join-Path ([Environment]::GetFolderPath('Desktop')) 'Addon Updater.lnk'))
+    Set-ShortcutTarget $lnk
     $icon = ''
     foreach ($c in @($script:cfg.retail, $script:cfg.forever)) {
         if ($c) {
@@ -394,8 +445,7 @@ function Test-UpdaterUpdate {
         $tmp = "$PSCommandPath.new"
         Get-RemoteFile $u.file $tmp
         Move-Item $tmp $PSCommandPath -Force
-        $launcher = Join-Path $PSScriptRoot 'Addon Updater.cmd'
-        Start-Process -FilePath $launcher -WorkingDirectory $PSScriptRoot
+        Start-Self
         $form.Close()
     } catch {
         Set-Status "Couldn't update the updater: $($_.Exception.Message)" $cOrange
@@ -457,6 +507,7 @@ $btnCheck.Add_Click({ Update-List })
 $btnSettings.Add_Click({ Show-Settings })
 
 $form.Add_Shown({
+    try { Repair-Launchers } catch { }
     $changed = $false
     foreach ($client in $ClientInfo.Keys) {
         if (-not $script:cfg.$client -or -not (Test-Path $script:cfg.$client)) {
