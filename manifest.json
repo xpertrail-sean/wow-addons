@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-02T22:07:50",
+  "updated": "2026-12-02T22:19:12",
   "updater": {
     "version": "1.2.2",
     "file": "updater/AddonUpdater.ps1",
@@ -11,7 +11,7 @@
     {
       "id": "Codex",
       "name": "Codex",
-      "version": "J4.1",
+      "version": "J4.1.1",
       "date": "2026-12-02",
       "clients": [
         "forever"
@@ -22,10 +22,11 @@
       "remove": [
         "HordeCodex"
       ],
-      "zip": "addons/Codex/Codex-J4.1.zip",
+      "zip": "addons/Codex/Codex-J4.1.1.zip",
       "notes": [
-        "Jerri-Lynn's build is now labelled J4.1 so it's never mixed up with Sean's 4.1. Same code, her three characters.",
-        "Renamed from Horde Codex to Codex. The old HordeCodex folder is removed automatically."
+        "New visual talent tree on the Talent Path tab for all three characters, same as Sean's.",
+        "Aeldaeama and Aurumara now follow the corrected Epicadian and Aelalivin plans (checked against the real Forever trees).",
+        "Orianthi's Cat path laid out on the real druid tree, levels 10 to 60."
       ]
     },
     {
