@@ -1,11 +1,11 @@
 {
-  "updated": "2026-12-02T21:56:45",
+  "updated": "2026-12-02T21:59:38",
   "updater": {
-    "version": "1.1",
+    "version": "1.2",
     "file": "updater/AddonUpdater.ps1",
     "notes": [
-      "No more PowerShell window behind the updater.",
-      "Fixes the desktop shortcut and launcher automatically."
+      "Keeps its own copy in your AppData folder so it can always update itself.",
+      "No more PowerShell window behind the updater."
     ]
   },
   "addons": [

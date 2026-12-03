@@ -3,7 +3,7 @@
 # newer versions into the WoW Forever and Retail AddOns folders.
 # Works with the Windows PowerShell 5.1 that comes with Windows 10 and 11.
 
-$UpdaterVersion = '1.1'
+$UpdaterVersion = '1.2'
 $RepoBase = 'https://raw.githubusercontent.com/xpertrail-sean/wow-addons/main'
 
 $ErrorActionPreference = 'Stop'
@@ -140,50 +140,70 @@ function Install-Addon($addon, $addonsDir) {
     }
 }
 
+# ---------- Where the updater lives ----------
+# The updater keeps its own copy in the user's AppData folder, which is always writable,
+# so it can replace itself during a self-update wherever the zip was first unpacked (v1.2).
+$AppDir    = Join-Path $env:LOCALAPPDATA 'AddonUpdater'
+$AppScript = Join-Path $AppDir 'AddonUpdater.ps1'
+
 # ---------- Launchers (start with no console window) ----------
 # conhost.exe --headless runs PowerShell with no visible console at all, and skips Windows Terminal.
 $Conhost = Join-Path $env:SystemRoot 'System32\conhost.exe'
-$PsArgs  = "powershell.exe -NoProfile -ExecutionPolicy Bypass -WindowStyle Hidden -File `"$PSCommandPath`""
+$PsArgs  = "-NoProfile -ExecutionPolicy Bypass -WindowStyle Hidden -File `"$AppScript`""
 
 function Start-Self {
     if (Test-Path $Conhost) {
-        Start-Process -FilePath $Conhost -ArgumentList "--headless $PsArgs" -WorkingDirectory $PSScriptRoot -WindowStyle Hidden
+        Start-Process -FilePath $Conhost -ArgumentList "--headless powershell.exe $PsArgs" -WorkingDirectory $AppDir -WindowStyle Hidden
     } else {
-        Start-Process -FilePath 'powershell.exe' -ArgumentList "-NoProfile -ExecutionPolicy Bypass -WindowStyle Hidden -File `"$PSCommandPath`"" -WorkingDirectory $PSScriptRoot -WindowStyle Hidden
+        Start-Process -FilePath 'powershell.exe' -ArgumentList $PsArgs -WorkingDirectory $AppDir -WindowStyle Hidden
     }
 }
 
 function Set-ShortcutTarget($lnk) {
     if (Test-Path $Conhost) {
         $lnk.TargetPath = $Conhost
-        $lnk.Arguments = "--headless $PsArgs"
+        $lnk.Arguments = "--headless powershell.exe $PsArgs"
     } else {
         $lnk.TargetPath = 'powershell.exe'
-        $lnk.Arguments = "-NoProfile -ExecutionPolicy Bypass -WindowStyle Hidden -File `"$PSCommandPath`""
+        $lnk.Arguments = $PsArgs
     }
-    $lnk.WorkingDirectory = $PSScriptRoot
+    $lnk.WorkingDirectory = $AppDir
     $lnk.WindowStyle = 7
 }
 
-function Repair-Launchers {
-    # Rewrite the .cmd and an existing desktop shortcut so neither opens a console window.
-    if (Test-Path $Conhost) {
-        $cmd = Join-Path $PSScriptRoot 'Addon Updater.cmd'
-        $want = "@echo off`r`nrem Opens the Addon Updater window. Keep this file next to AddonUpdater.ps1.`r`nstart `"`" conhost.exe --headless powershell.exe -NoProfile -ExecutionPolicy Bypass -WindowStyle Hidden -File `"%~dp0AddonUpdater.ps1`"`r`n"
+function Get-LauncherText {
+    if (Test-Path $Conhost) { $run = "start `"`" conhost.exe --headless powershell.exe $PsArgs" }
+    else { $run = "start `"`" powershell.exe $PsArgs" }
+    return "@echo off`r`nrem Opens the Addon Updater window.`r`n$run`r`n"
+}
+
+function Write-Launcher($folder) {
+    try {
+        $cmd = Join-Path $folder 'Addon Updater.cmd'
+        $want = Get-LauncherText
         $have = ''
         if (Test-Path $cmd) { $have = [IO.File]::ReadAllText($cmd) }
         if ($have -ne $want) { [IO.File]::WriteAllText($cmd, $want, [Text.Encoding]::ASCII) }
-    }
-    $path = Join-Path ([Environment]::GetFolderPath('Desktop')) 'Addon Updater.lnk'
-    if (Test-Path $path) {
-        $ws = New-Object -ComObject WScript.Shell
-        $lnk = $ws.CreateShortcut($path)
-        if ($lnk.TargetPath -notlike '*conhost.exe' -or $lnk.Arguments -notlike "*$PSCommandPath*") {
-            Set-ShortcutTarget $lnk
-            $lnk.Save()
-        }
-    }
+    } catch { }
 }
+
+function Repair-Launchers {
+    # Point the .cmd files and an existing desktop shortcut at the AppData copy, with no console window.
+    Write-Launcher $AppDir
+    if ($PSScriptRoot -and $PSScriptRoot -ne $AppDir) { Write-Launcher $PSScriptRoot }
+    try {
+        $path = Join-Path ([Environment]::GetFolderPath('Desktop')) 'Addon Updater.lnk'
+        if (Test-Path $path) {
+            $ws = New-Object -ComObject WScript.Shell
+            $lnk = $ws.CreateShortcut($path)
+            if (-not $lnk.Arguments -or -not $lnk.Arguments.Contains($AppScript) -or ((Test-Path $Conhost) -and $lnk.TargetPath -notlike '*conhost.exe')) {
+                Set-ShortcutTarget $lnk
+                $lnk.Save()
+            }
+        }
+    } catch { }
+}
+
 
 # ---------- Desktop shortcut ----------
 function New-DesktopShortcut {
@@ -200,6 +220,22 @@ function New-DesktopShortcut {
     if ($icon) { $lnk.IconLocation = "$icon,0" }
     $lnk.Description = 'Update Codex, Stat Rank and Combo Compare'
     $lnk.Save()
+}
+
+# First run from the unzipped folder: copy into AppData, fix the launchers, and reopen from there.
+# ADDONUPDATER_RELAUNCH stops it looping if the paths ever compare differently.
+if ($PSCommandPath -ne $AppScript -and -not $env:ADDONUPDATER_RELAUNCH) {
+    try {
+        if (-not (Test-Path $AppDir)) { New-Item -ItemType Directory -Path $AppDir -Force | Out-Null }
+        Copy-Item -Path $PSCommandPath -Destination $AppScript -Force
+        $script:cfg = Get-Config
+        $desk = Join-Path ([Environment]::GetFolderPath('Desktop')) 'Addon Updater.lnk'
+        if (-not (Test-Path $desk)) { try { New-DesktopShortcut } catch { } }
+        Repair-Launchers
+        $env:ADDONUPDATER_RELAUNCH = '1'
+        Start-Self
+        exit
+    } catch { }
 }
 
 # ---------- UI ----------
@@ -442,9 +478,11 @@ function Test-UpdaterUpdate {
         'Addon Updater', 'YesNo', 'Question')
     if ($ans -ne 'Yes') { return }
     try {
-        $tmp = "$PSCommandPath.new"
+        if (-not (Test-Path $TempDir)) { New-Item -ItemType Directory -Path $TempDir | Out-Null }
+        $tmp = Join-Path $TempDir 'AddonUpdater.new.ps1'
         Get-RemoteFile $u.file $tmp
-        Move-Item $tmp $PSCommandPath -Force
+        if (-not (Test-Path $AppDir)) { New-Item -ItemType Directory -Path $AppDir -Force | Out-Null }
+        [IO.File]::Copy($tmp, $AppScript, $true)
         Start-Self
         $form.Close()
     } catch {
