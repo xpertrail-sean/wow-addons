@@ -3,7 +3,7 @@
 # newer versions into the WoW Forever and Retail AddOns folders.
 # Works with the Windows PowerShell 5.1 that comes with Windows 10 and 11.
 
-$UpdaterVersion = '1.2'
+$UpdaterVersion = '1.2.1'
 $RepoBase = 'https://raw.githubusercontent.com/xpertrail-sean/wow-addons/main'
 
 $ErrorActionPreference = 'Stop'

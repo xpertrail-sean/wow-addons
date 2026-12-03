@@ -1,11 +1,10 @@
 {
-  "updated": "2026-12-02T21:59:38",
+  "updated": "2026-12-02T22:04:25",
   "updater": {
-    "version": "1.2",
+    "version": "1.2.1",
     "file": "updater/AddonUpdater.ps1",
     "notes": [
-      "Keeps its own copy in your AppData folder so it can always update itself.",
-      "No more PowerShell window behind the updater."
+      "Test release to check that the updater can update itself. No other changes."
     ]
   },
   "addons": [
