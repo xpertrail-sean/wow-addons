@@ -3,7 +3,7 @@
 # newer versions into the WoW Forever and Retail AddOns folders.
 # Works with the Windows PowerShell 5.1 that comes with Windows 10 and 11.
 
-$UpdaterVersion = '1.2.1'
+$UpdaterVersion = '1.2.2'
 $RepoBase = 'https://raw.githubusercontent.com/xpertrail-sean/wow-addons/main'
 
 $ErrorActionPreference = 'Stop'
@@ -91,7 +91,13 @@ function Get-InstalledVersion($addonsDir, $folder) {
 function Test-Newer($latest, $installed) {
     if (-not $installed) { return $true }
     if ($installed -eq '?') { return $true }
-    try { return ([version](Format-Ver $latest)) -gt ([version](Format-Ver $installed)) }
+    try {
+        $l = [version](Format-Ver $latest); $i = [version](Format-Ver $installed)
+        if ($l -gt $i) { return $true }
+        # Same numbers but a different label (e.g. 4.1 vs J4.1): reinstall so the labels match.
+        if ($l -eq $i -and ([string]$latest).Trim() -ne ([string]$installed).Trim()) { return $true }
+        return $false
+    }
     catch { return $latest -ne $installed }
 }
 

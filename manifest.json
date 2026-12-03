@@ -1,17 +1,17 @@
 {
-  "updated": "2026-12-02T22:04:25",
+  "updated": "2026-12-02T22:07:50",
   "updater": {
-    "version": "1.2.1",
+    "version": "1.2.2",
     "file": "updater/AddonUpdater.ps1",
     "notes": [
-      "Test release to check that the updater can update itself. No other changes."
+      "Reinstalls an addon when its label changes (like 4.1 to J4.1), not only when the number goes up."
     ]
   },
   "addons": [
     {
       "id": "Codex",
       "name": "Codex",
-      "version": "4.1",
+      "version": "J4.1",
       "date": "2026-12-02",
       "clients": [
         "forever"
@@ -22,11 +22,10 @@
       "remove": [
         "HordeCodex"
       ],
-      "zip": "addons/Codex/Codex-4.1.zip",
+      "zip": "addons/Codex/Codex-J4.1.zip",
       "notes": [
-        "Renamed from Horde Codex to Codex. The old HordeCodex folder is removed automatically.",
-        "Same three characters: Aeldaeama, Orianthi and Aurumara.",
-        "Settings start fresh; each character fills its data back in the first time you log into it."
+        "Jerri-Lynn's build is now labelled J4.1 so it's never mixed up with Sean's 4.1. Same code, her three characters.",
+        "Renamed from Horde Codex to Codex. The old HordeCodex folder is removed automatically."
       ]
     },
     {
