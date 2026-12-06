@@ -3,7 +3,7 @@
 # newer versions into the WoW Forever and Retail AddOns folders.
 # Works with the Windows PowerShell 5.1 that comes with Windows 10 and 11.
 
-$UpdaterVersion = '1.2.2'
+$UpdaterVersion = '1.3'
 $RepoBase = 'https://raw.githubusercontent.com/xpertrail-sean/wow-addons/main'
 
 $ErrorActionPreference = 'Stop'
@@ -27,16 +27,19 @@ $ConfigFile = Join-Path $ConfigDir 'config.json'
 $TempDir    = Join-Path $env:TEMP 'AddonUpdater'
 $ClientInfo = [ordered]@{ forever = 'WoW Forever'; retail = 'Retail' }
 
-# ---------- Colours (Horde theme) ----------
-$cBack   = [Drawing.Color]::FromArgb(26, 18, 16)
-$cPanel  = [Drawing.Color]::FromArgb(40, 28, 24)
-$cGold   = [Drawing.Color]::FromArgb(230, 190, 110)
-$cText   = [Drawing.Color]::FromArgb(235, 225, 210)
-$cMuted  = [Drawing.Color]::FromArgb(160, 145, 125)
-$cRed    = [Drawing.Color]::FromArgb(140, 30, 26)
-$cGreen  = [Drawing.Color]::FromArgb(120, 200, 110)
-$cOrange = [Drawing.Color]::FromArgb(255, 160, 60)
-$cGrey   = [Drawing.Color]::FromArgb(130, 120, 110)
+# ---------- Colours (CurseForge style: dark grey with orange accent, v1.3) ----------
+$cBack    = [Drawing.Color]::FromArgb(24, 24, 27)
+$cPanel   = [Drawing.Color]::FromArgb(36, 36, 41)
+$cHeader  = [Drawing.Color]::FromArgb(30, 30, 34)
+$cBanner  = [Drawing.Color]::FromArgb(13, 13, 15)
+$cBorder  = [Drawing.Color]::FromArgb(70, 70, 78)
+$cAccent  = [Drawing.Color]::FromArgb(241, 100, 54)
+$cHeading = [Drawing.Color]::FromArgb(245, 245, 247)
+$cText    = [Drawing.Color]::FromArgb(225, 225, 230)
+$cMuted   = [Drawing.Color]::FromArgb(150, 150, 160)
+$cGreen   = [Drawing.Color]::FromArgb(76, 201, 120)
+$cOrange  = [Drawing.Color]::FromArgb(241, 100, 54)
+$cGrey    = [Drawing.Color]::FromArgb(110, 110, 118)
 
 # ---------- Config ----------
 function Get-Config {
@@ -247,7 +250,7 @@ if ($PSCommandPath -ne $AppScript -and -not $env:ADDONUPDATER_RELAUNCH) {
 # ---------- UI ----------
 $font      = New-Object Drawing.Font('Segoe UI', 10)
 $fontBold  = New-Object Drawing.Font('Segoe UI Semibold', 10)
-$fontTitle = New-Object Drawing.Font('Georgia', 18, [Drawing.FontStyle]::Bold)
+$fontTitle = New-Object Drawing.Font('Segoe UI Semibold', 18)
 
 $form = New-Object Windows.Forms.Form
 $form.Text = "Addon Updater v$UpdaterVersion"
@@ -261,21 +264,21 @@ $form.Font = $font
 
 $banner = New-Object Windows.Forms.Panel
 $banner.SetBounds(0, 0, 720, 64)
-$banner.BackColor = $cRed
+$banner.BackColor = $cBanner
 $form.Controls.Add($banner)
 
 $title = New-Object Windows.Forms.Label
 $title.Text = 'Addon Updater'
 $title.Font = $fontTitle
-$title.ForeColor = $cGold
-$title.BackColor = $cRed
+$title.ForeColor = $cHeading
+$title.BackColor = $cBanner
 $title.SetBounds(20, 12, 400, 40)
 $banner.Controls.Add($title)
 
 $sub = New-Object Windows.Forms.Label
 $sub.Text = 'Codex  |  Stat Rank  |  Combo Compare'
-$sub.ForeColor = [Drawing.Color]::FromArgb(240, 215, 170)
-$sub.BackColor = $cRed
+$sub.ForeColor = $cMuted
+$sub.BackColor = $cBanner
 $sub.TextAlign = 'MiddleRight'
 $sub.SetBounds(380, 22, 320, 24)
 $banner.Controls.Add($sub)
@@ -291,8 +294,8 @@ function New-Button($text, $x, $y, $w, $primary) {
     $b.Text = $text
     $b.SetBounds($x, $y, $w, 32)
     $b.FlatStyle = 'Flat'
-    $b.FlatAppearance.BorderColor = $cGold
-    if ($primary) { $b.BackColor = $cRed; $b.ForeColor = $cGold; $b.Font = $fontBold }
+    $b.FlatAppearance.BorderColor = $cBorder
+    if ($primary) { $b.BackColor = $cAccent; $b.ForeColor = [Drawing.Color]::White; $b.Font = $fontBold; $b.FlatAppearance.BorderColor = $cAccent }
     else { $b.BackColor = $cPanel; $b.ForeColor = $cText }
     $b.Cursor = 'Hand'
     return $b
@@ -316,12 +319,24 @@ $list.SetBounds(20, 112, 680, 220)
 [void]$list.Columns.Add('Game', 120)
 [void]$list.Columns.Add('Installed', 100)
 [void]$list.Columns.Add('Latest', 100)
-[void]$list.Columns.Add('Status', 150)
+[void]$list.Columns.Add('Status', 166)
+# Dark column headers (Windows draws them light grey otherwise).
+$headBrush = New-Object Drawing.SolidBrush($cHeader)
+$list.OwnerDraw = $true
+$list.Add_DrawColumnHeader({
+    param($s, $e)
+    $e.Graphics.FillRectangle($headBrush, $e.Bounds)
+    $r = New-Object Drawing.Rectangle(($e.Bounds.X + 6), $e.Bounds.Y, ($e.Bounds.Width - 6), $e.Bounds.Height)
+    [Windows.Forms.TextRenderer]::DrawText($e.Graphics, $e.Header.Text, $fontBold, $r, $cMuted,
+        ([Windows.Forms.TextFormatFlags]::Left -bor [Windows.Forms.TextFormatFlags]::VerticalCenter))
+})
+$list.Add_DrawItem({ param($s, $e) $e.DrawDefault = $true })
+$list.Add_DrawSubItem({ param($s, $e) $e.DrawDefault = $true })
 $form.Controls.Add($list)
 
 $notesLabel = New-Object Windows.Forms.Label
 $notesLabel.Text = "What's new (click an addon above)"
-$notesLabel.ForeColor = $cGold
+$notesLabel.ForeColor = $cHeading
 $notesLabel.Font = $fontBold
 $notesLabel.SetBounds(20, 342, 400, 22)
 $form.Controls.Add($notesLabel)
@@ -380,7 +395,7 @@ function Show-Settings {
     foreach ($client in $ClientInfo.Keys) {
         $lbl = New-Object Windows.Forms.Label
         $lbl.Text = "$($ClientInfo[$client]) folder"
-        $lbl.ForeColor = $cGold
+        $lbl.ForeColor = $cHeading
         $lbl.SetBounds(20, $y, 300, 22)
         $dlg.Controls.Add($lbl)
         $tb = New-Object Windows.Forms.TextBox
