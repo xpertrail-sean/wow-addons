@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-13T20:44:52",
+  "updated": "2026-12-13T21:23:09",
   "updater": {
     "version": "1.3",
     "file": "updater/AddonUpdater.ps1",
@@ -51,7 +51,7 @@
     {
       "id": "ComboCompare",
       "name": "Combo Compare",
-      "version": "3.14.0",
+      "version": "3.14.1",
       "date": "2026-12-13",
       "clients": [
         "forever",
@@ -61,11 +61,11 @@
         "ComboCompare"
       ],
       "remove": [],
-      "zip": "addons/ComboCompare/ComboCompare-3.14.0.zip",
+      "zip": "addons/ComboCompare/ComboCompare-3.14.1.zip",
       "notes": [
-        "Flip: new Market view shows good buys (well under their usual price) once you have 5 days of full scans; type a name to check any item.",
-        "Flip: new Holdings view shows what you've bought, your average cost, and what to sell at to make 15% after the AH cut and relist deposits.",
-        "Ledger now records expired and cancelled auctions; AH mail is no longer counted twice."
+        "Clicking gear like Merc Sword now finds every version on the AH (of the Monkey, of the Eagle...) instead of an empty search.",
+        "Flip: Market view shows good buys once you have 5 days of full scans; Holdings shows average cost and what to sell at.",
+        "Ledger records expired and cancelled auctions; AH mail is no longer counted twice."
       ]
     }
   ]
