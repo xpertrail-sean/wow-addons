@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-13T21:23:09",
+  "updated": "2026-12-15T21:41:34",
   "updater": {
     "version": "1.3",
     "file": "updater/AddonUpdater.ps1",
@@ -11,8 +11,8 @@
     {
       "id": "Codex",
       "name": "Codex",
-      "version": "J4.2",
-      "date": "2026-12-06",
+      "version": "J4.3",
+      "date": "2026-12-15",
       "clients": [
         "forever"
       ],
@@ -22,11 +22,10 @@
       "remove": [
         "HordeCodex"
       ],
-      "zip": "addons/Codex/Codex-J4.2.zip",
+      "zip": "addons/Codex/Codex-J4.3.zip",
       "notes": [
-        "Talent Path: the next point now stays on the talent you should spend until you actually spend it, instead of jumping ahead when you level.",
-        "When a point is waiting, the top line says 'Spend now' in green. If a point went in the wrong place, it points you back to the one you skipped.",
-        "The talent page updates as soon as you spend a point."
+        "Behind-the-scenes update shared with Sean's Retail talent pages. Your Forever pages work the same as before.",
+        "Talent Path from J4.2: the next point waits until you spend it, and says 'Spend now' in green."
       ]
     },
     {
