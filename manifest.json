@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-15T21:43:02",
+  "updated": "2026-12-16T18:31:16",
   "updater": {
     "version": "1.3",
     "file": "updater/AddonUpdater.ps1",
@@ -11,8 +11,8 @@
     {
       "id": "Codex",
       "name": "Codex",
-      "version": "J4.3",
-      "date": "2026-12-15",
+      "version": "J4.4",
+      "date": "2026-12-16",
       "clients": [
         "forever"
       ],
@@ -22,10 +22,10 @@
       "remove": [
         "HordeCodex"
       ],
-      "zip": "addons/Codex/Codex-J4.3.zip",
+      "zip": "addons/Codex/Codex-J4.4.zip",
       "notes": [
-        "Behind-the-scenes update shared with Sean's Retail talent pages. Your Forever pages work the same as before.",
-        "Talent Path from J4.2: the next point waits until you spend it, and says 'Spend now' in green."
+        "Characters tab now scrolls (mouse wheel or the gold bar on the right), so every character fits no matter how many you have.",
+        "Talent Path: the next point waits until you spend it, and says 'Spend now' in green."
       ]
     },
     {
