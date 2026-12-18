@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-16T20:43:28",
+  "updated": "2026-12-17T20:49:25",
   "updater": {
     "version": "1.3",
     "file": "updater/AddonUpdater.ps1",
@@ -50,8 +50,8 @@
     {
       "id": "ComboCompare",
       "name": "Combo Compare",
-      "version": "3.14.2",
-      "date": "2026-12-15",
+      "version": "3.15.0",
+      "date": "2026-12-17",
       "clients": [
         "forever",
         "retail"
@@ -60,10 +60,10 @@
         "ComboCompare"
       ],
       "remove": [],
-      "zip": "addons/ComboCompare/ComboCompare-3.14.2.zip",
+      "zip": "addons/ComboCompare/ComboCompare-3.15.0.zip",
       "notes": [
-        "Ledger now tracks every character's AH buying and selling by default (untick Track this character to turn it off for one).",
-        "Clicking gear like Merc Sword finds every version on the AH.",
+        "Flip Vendor and Market: new No gear checkbox (bottom left) leaves weapons and armor out of the list.",
+        "Ledger tracks every character's AH buying and selling by default.",
         "Flip: Market shows good buys once you have 5 days of full scans; Holdings shows average cost and what to sell at."
       ]
     }
