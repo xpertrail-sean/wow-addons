@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-18T22:56:04",
+  "updated": "2026-12-18T23:00:28",
   "updater": {
     "version": "1.3",
     "file": "updater/AddonUpdater.ps1",
@@ -50,7 +50,7 @@
     {
       "id": "ComboCompare",
       "name": "Combo Compare",
-      "version": "3.16.0",
+      "version": "3.16.1",
       "date": "2026-12-18",
       "clients": [
         "forever",
@@ -60,11 +60,11 @@
         "ComboCompare"
       ],
       "remove": [],
-      "zip": "addons/ComboCompare/ComboCompare-3.16.0.zip",
+      "zip": "addons/ComboCompare/ComboCompare-3.16.1.zip",
       "notes": [
-        "Flip Market: new Sell at column shows what you'd need to sell for if you bought at today's price (green when the typical price reaches it).",
-        "Flip Vendor and Market: Show All / No gear / Reagents only.",
-        "Flip: Market shows good buys once you have 5 days of full scans; Holdings shows average cost and what to sell at."
+        "Flip Market and Holdings: AH now shows your latest scan, and clicking a row updates it with the live AH price (shown in gold).",
+        "Flip Market: Sell at column shows what you'd need to sell for if you bought at today's price.",
+        "Flip Vendor and Market: Show All / No gear / Reagents only."
       ]
     }
   ]
