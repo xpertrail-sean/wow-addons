@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-18T23:00:28",
+  "updated": "2026-12-19T19:19:33",
   "updater": {
     "version": "1.3",
     "file": "updater/AddonUpdater.ps1",
@@ -11,8 +11,8 @@
     {
       "id": "Codex",
       "name": "Codex",
-      "version": "J4.5",
-      "date": "2026-12-16",
+      "version": "J4.6",
+      "date": "2026-12-19",
       "clients": [
         "forever"
       ],
@@ -22,10 +22,9 @@
       "remove": [
         "HordeCodex"
       ],
-      "zip": "addons/Codex/Codex-J4.5.zip",
+      "zip": "addons/Codex/Codex-J4.6.zip",
       "notes": [
-        "Characters tab: click a column title (Character, Level, Gold, Rested XP, Last Played) to sort by it; click again to reverse.",
-        "Characters tab scrolls (mouse wheel or the gold bar on the right) when you have lots of characters."
+        "J4.6: spec support for characters with two specs (no change to Jerri-Lynn's pages); Characters list shows each character's spec."
       ]
     },
     {
