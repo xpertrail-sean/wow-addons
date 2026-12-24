@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-22T20:06:01",
+  "updated": "2026-12-23T20:13:20",
   "updater": {
     "version": "1.3",
     "file": "updater/AddonUpdater.ps1",
@@ -49,8 +49,8 @@
     {
       "id": "ComboCompare",
       "name": "Combo Compare",
-      "version": "3.16.2",
-      "date": "2026-12-22",
+      "version": "3.17.0",
+      "date": "2026-12-23",
       "clients": [
         "forever",
         "retail"
@@ -59,11 +59,11 @@
         "ComboCompare"
       ],
       "remove": [],
-      "zip": "addons/ComboCompare/ComboCompare-3.16.2.zip",
+      "zip": "addons/ComboCompare/ComboCompare-3.17.0.zip",
       "notes": [
-        "Fix: the Market list no longer floods the game with item lookups, which slowed AH tooltips, icons and Auctionator searches in Retail.",
-        "Market names show the Retail quality rank, since each rank is a separate item with its own price.",
-        "Flip Market and Holdings: clicking a row updates it with the live AH price (shown in gold)."
+        "Market and Holdings removed: they didn't work well and put too much load on the game. Their saved price history is cleared to keep the saved file small.",
+        "Flip Vendor: Show All / No gear / Reagents only.",
+        "Ledger tracks every character's AH buying and selling by default."
       ]
     }
   ]
