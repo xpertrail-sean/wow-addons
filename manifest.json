@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-23T22:09:40",
+  "updated": "2026-12-23T22:31:27",
   "updater": {
     "version": "1.3",
     "file": "updater/AddonUpdater.ps1",
@@ -49,7 +49,7 @@
     {
       "id": "ComboCompare",
       "name": "Combo Compare",
-      "version": "3.18.0",
+      "version": "3.18.1",
       "date": "2026-12-23",
       "clients": [
         "forever",
@@ -59,11 +59,11 @@
         "ComboCompare"
       ],
       "remove": [],
-      "zip": "addons/ComboCompare/ComboCompare-3.18.0.zip",
+      "zip": "addons/ComboCompare/ComboCompare-3.18.1.zip",
       "notes": [
-        "Ledger: new Held view (what you hold, average cost, buy under, sell at, age, slow movers) and a summary line with return on purchases and best and worst items.",
-        "Bag tooltips show your average cost, sell at, don't-sell-under and buy-under; a warning if you post below break-even; Options button in the Ledger. Restart WoW fully after updating (new file).",
-        "Gold of 1,000g and up shows as 19,900g; Retail quality rank pips on Vendor and Held names."
+        "Held moved to Flip (Pairs, Vendor, Held), with its Options button; the Ledger is back to Item, Pair and Day.",
+        "Held: what you hold, average cost, buy under, sell at, age and slow movers. Bag tooltips show cost, sell at and buy under; a warning if you post below break-even.",
+        "If updating from 3.17 or earlier, restart WoW fully (the addon has a new file)."
       ]
     }
   ]
