@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-25T13:04:48",
+  "updated": "2026-12-25T13:15:05",
   "updater": {
     "version": "1.3",
     "file": "updater/AddonUpdater.ps1",
@@ -11,7 +11,7 @@
     {
       "id": "Codex",
       "name": "Codex",
-      "version": "J4.7",
+      "version": "J4.7.1",
       "date": "2026-12-25",
       "clients": [
         "forever"
@@ -22,10 +22,10 @@
       "remove": [
         "HordeCodex"
       ],
-      "zip": "addons/Codex/Codex-J4.7.zip",
+      "zip": "addons/Codex/Codex-J4.7.1.zip",
       "notes": [
-        "Characters tab: a Prof. column shows each character's main professions as icons; hover for the names (plus cooking, fishing and the like). Each character records them the next time you log in on it.",
-        "Gold of 1,000g and up shows whole gold so it fits the column."
+        "Characters tab: gold is right-aligned with gold, silver and copper lined up; a Prof. column shows each character's main professions (hover for names).",
+        "Each character records its professions the next time you log in on it."
       ]
     },
     {
