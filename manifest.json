@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-26T22:07:30",
+  "updated": "2026-12-26T22:11:50",
   "updater": {
     "version": "1.3",
     "file": "updater/AddonUpdater.ps1",
@@ -50,7 +50,7 @@
     {
       "id": "ComboCompare",
       "name": "Combo Compare",
-      "version": "3.19.1",
+      "version": "3.19.2",
       "date": "2026-12-26",
       "clients": [
         "forever",
@@ -60,9 +60,9 @@
         "ComboCompare"
       ],
       "remove": [],
-      "zip": "addons/ComboCompare/ComboCompare-3.19.1.zip",
+      "zip": "addons/ComboCompare/ComboCompare-3.19.2.zip",
       "notes": [
-        "Held now follows splits and combines: split a Greater essence you bought and Held shows 3 Lessers at a third of the cost each (also combines and Leatherworking leather crafts).",
+        "Held follows splits and combines (fixed: the game updates bags in two steps); a chat line confirms each one.",
         "Flip Pairs watches leather: Ruined Leather Scraps up to Rugged (and Knothide in Retail), one way, made with Leatherworking.",
         "If updating from 3.17 or earlier, restart WoW fully (the addon has a new file)."
       ]
