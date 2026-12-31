@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-31T13:01:22",
+  "updated": "2026-12-31T13:25:07",
   "updater": {
     "version": "1.3",
     "file": "updater/AddonUpdater.ps1",
@@ -11,7 +11,7 @@
     {
       "id": "Codex",
       "name": "Codex",
-      "version": "J4.8",
+      "version": "J5.0",
       "date": "2026-12-31",
       "clients": [
         "forever"
@@ -22,9 +22,9 @@
       "remove": [
         "HordeCodex"
       ],
-      "zip": "addons/Codex/Codex-J4.8.zip",
+      "zip": "addons/Codex/Codex-J5.0.zip",
       "notes": [
-        "J4.8: Characters tab shows total Played time; Last column is shorter; spec no longer shown after the name."
+        "J5.0: behind-the-scenes update shared with the new Retail Codex. Your Forever pages are unchanged."
       ]
     },
     {
@@ -64,6 +64,23 @@
         "Held: right-click a row to set how many you actually have (for stock that left in ways the Ledger couldn't see). Sales, Purchases and Net don't change.",
         "Held follows splits and combines; a chat line confirms each one.",
         "If updating from 3.17 or earlier, restart WoW fully (the addon has a new file)."
+      ]
+    },
+    {
+      "id": "CodexRetail",
+      "name": "Codex (Retail)",
+      "version": "J5.0",
+      "date": "2026-12-31",
+      "clients": [
+        "retail"
+      ],
+      "folders": [
+        "Codex"
+      ],
+      "remove": [],
+      "zip": "addons/CodexRetail/CodexRetail-J5.0.zip",
+      "notes": [
+        "New: Codex for Retail. Every character with a level 10+ spec gets a page automatically (talents, rotation, stats, best in slot, macros). Log into each character once to add it."
       ]
     }
   ]
