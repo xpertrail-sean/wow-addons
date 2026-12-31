@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-31T15:39:28",
+  "updated": "2026-12-31T15:58:21",
   "updater": {
     "version": "1.3",
     "file": "updater/AddonUpdater.ps1",
@@ -11,7 +11,7 @@
     {
       "id": "Codex",
       "name": "Codex",
-      "version": "J5.2.1",
+      "version": "J5.2.2",
       "date": "2026-12-31",
       "clients": [
         "forever"
@@ -22,9 +22,9 @@
       "remove": [
         "HordeCodex"
       ],
-      "zip": "addons/Codex/Codex-J5.2.1.zip",
+      "zip": "addons/Codex/Codex-J5.2.2.zip",
       "notes": [
-        "J5.2.1: shared code update (no change to your Forever pages)."
+        "J5.2.2: shared code update (no change to your Forever pages)."
       ]
     },
     {
@@ -69,7 +69,7 @@
     {
       "id": "CodexRetail",
       "name": "Codex (Retail)",
-      "version": "J5.2.1",
+      "version": "J5.2.2",
       "date": "2026-12-31",
       "clients": [
         "retail"
@@ -78,9 +78,9 @@
         "Codex"
       ],
       "remove": [],
-      "zip": "addons/CodexRetail/CodexRetail-J5.2.1.zip",
+      "zip": "addons/CodexRetail/CodexRetail-J5.2.2.zip",
       "notes": [
-        "J5.2.1: recipe ranks shown as one line (rank 2 of 3); profession skill now shows this expansion's skill."
+        "J5.2.2: recipe window tabs always fit."
       ]
     }
   ]
