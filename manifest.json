@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-31T14:22:52",
+  "updated": "2026-12-31T15:24:27",
   "updater": {
     "version": "1.3",
     "file": "updater/AddonUpdater.ps1",
@@ -11,7 +11,7 @@
     {
       "id": "Codex",
       "name": "Codex",
-      "version": "J5.1.2",
+      "version": "J5.2",
       "date": "2026-12-31",
       "clients": [
         "forever"
@@ -22,9 +22,9 @@
       "remove": [
         "HordeCodex"
       ],
-      "zip": "addons/Codex/Codex-J5.1.2.zip",
+      "zip": "addons/Codex/Codex-J5.2.zip",
       "notes": [
-        "J5.1.2: shared code update (no change to your Forever pages)."
+        "J5.2: shared code update (no change to your Forever pages)."
       ]
     },
     {
@@ -69,7 +69,7 @@
     {
       "id": "CodexRetail",
       "name": "Codex (Retail)",
-      "version": "J5.1.2",
+      "version": "J5.2",
       "date": "2026-12-31",
       "clients": [
         "retail"
@@ -78,10 +78,10 @@
         "Codex"
       ],
       "remove": [],
-      "zip": "addons/CodexRetail/CodexRetail-J5.1.2.zip",
+      "zip": "addons/CodexRetail/CodexRetail-J5.2.zip",
       "notes": [
         "New: Codex for Retail. Every character with a level 10+ spec gets a page automatically (talents, rotation, stats, best in slot, macros). Log into each character once to add it.",
-        "J5.1.2: plans added for Arcane and Fire Mage, Discipline Priest, Restoration Druid and Survival Hunter (plus Feral and Marksmanship). Druids show all four specs."
+        "J5.2: recipe tooltips show which of your characters know a recipe; click a profession icon on the Characters tab to browse recipes."
       ]
     }
   ]
