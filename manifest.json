@@ -1,5 +1,5 @@
 {
-  "updated": "2027-01-01T21:25:33",
+  "updated": "2027-01-01T21:56:07",
   "updater": {
     "version": "1.3",
     "file": "updater/AddonUpdater.ps1",
@@ -30,8 +30,8 @@
     {
       "id": "StatRank",
       "name": "Stat Rank",
-      "version": "2.7",
-      "date": "2026-12-16",
+      "version": "2.8",
+      "date": "2027-01-01",
       "clients": [
         "forever",
         "retail"
@@ -40,9 +40,10 @@
         "StatRank"
       ],
       "remove": [],
-      "zip": "addons/StatRank/StatRank-2.7.zip",
+      "zip": "addons/StatRank/StatRank-2.8.zip",
       "notes": [
-        "New: upgrade alerts for your other characters (tooltip, popup and chat) now show the gear score for that character, and +/- against what they're wearing.",
+        "New: Retail upgrade alerts for your other characters now go by their gear score (at least 5% better), not item level. Item level still decides for items with effects the score can't count, like most trinkets.",
+        "Upgrade alerts show the gear score for that character, and +/- against what they're wearing.",
         "Every gear tooltip shows a Stat Rank score for the character you're on (green = upgrade, red = downgrade). Type /statrank score off to hide scores."
       ]
     },
