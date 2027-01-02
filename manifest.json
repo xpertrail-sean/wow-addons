@@ -1,5 +1,5 @@
 {
-  "updated": "2027-01-01T22:37:14",
+  "updated": "2027-01-01T23:20:51",
   "updater": {
     "version": "1.3",
     "file": "updater/AddonUpdater.ps1",
@@ -11,7 +11,7 @@
     {
       "id": "Codex",
       "name": "Codex",
-      "version": "J5.3.2",
+      "version": "J5.3.3",
       "date": "2027-01-01",
       "clients": [
         "forever"
@@ -22,9 +22,9 @@
       "remove": [
         "HordeCodex"
       ],
-      "zip": "addons/Codex/Codex-J5.3.2.zip",
+      "zip": "addons/Codex/Codex-J5.3.3.zip",
       "notes": [
-        "J5.3.2: shared code update (no change to your Forever pages)."
+        "J5.3.3: shared code update (no change to your Forever pages)."
       ]
     },
     {
@@ -70,7 +70,7 @@
     {
       "id": "CodexRetail",
       "name": "Codex (Retail)",
-      "version": "J5.3.2",
+      "version": "J5.3.3",
       "date": "2027-01-01",
       "clients": [
         "retail"
@@ -79,9 +79,9 @@
         "Codex"
       ],
       "remove": [],
-      "zip": "addons/CodexRetail/CodexRetail-J5.3.2.zip",
+      "zip": "addons/CodexRetail/CodexRetail-J5.3.3.zip",
       "notes": [
-        "J5.3.2: recipes learned from an item are recorded right away."
+        "J5.3.3: save a recipe for yourself: right-click it in the Send to Sean list, or /codex save for drops."
       ]
     }
   ]
